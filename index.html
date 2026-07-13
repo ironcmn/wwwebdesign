@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wwWebdesign — Websites die zichzelf bewijzen</title>
+<meta name="description" content="wwWebdesign bouwt razendsnelle, op maat ontworpen websites voor ondernemers. Scroll en zie wat we kunnen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --fg:#f4f2ee;
+    --muted:#9a97a3;
+    --accent:#8b7bff;
+    --card:#15141d;
+    --line:rgba(244,242,238,.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{
+    font-family:'Manrope',sans-serif;
+    background:var(--bg);
+    color:var(--fg);
+    transition:background-color .9s ease,color .9s ease;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:#fff}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;inset:0 0 auto 0;z-index:100;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:1.4rem clamp(1.2rem,4vw,3.5rem);
+    mix-blend-mode:difference;color:#fff;
+  }
+  .nav .logo{font-weight:800;font-size:1.15rem;letter-spacing:-.02em;text-decoration:none;color:#fff}
+  .nav .logo span{opacity:.55}
+  .nav a.cta{
+    font-size:.85rem;font-weight:700;text-decoration:none;color:#fff;
+    border:1px solid rgba(255,255,255,.45);border-radius:99px;padding:.55rem 1.2rem;
+    transition:background .3s,color .3s;
+  }
+  .nav a.cta:hover{background:#fff;color:#000}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+    padding:0 clamp(1.2rem,6vw,6rem);position:relative;overflow:hidden;
+  }
+  .hero .orb{
+    position:absolute;width:60vmax;height:60vmax;border-radius:50%;
+    background:radial-gradient(circle at center,rgba(139,123,255,.22),transparent 60%);
+    top:-20vmax;right:-20vmax;pointer-events:none;
+    animation:drift 14s ease-in-out infinite alternate;
+  }
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-8vmax,6vmax) scale(1.15)}}
+  .hero h1{
+    font-size:clamp(2.6rem,7.5vw,6.5rem);line-height:1.02;font-weight:800;letter-spacing:-.03em;
+    max-width:14ch;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.sub{
+    margin-top:1.6rem;font-size:clamp(1rem,1.6vw,1.3rem);color:var(--muted);max-width:46ch;line-height:1.6;
+  }
+  .hero .actions{margin-top:2.4rem;display:flex;gap:1rem;flex-wrap:wrap}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:700;font-size:.95rem;
+    padding:.95rem 1.8rem;border-radius:99px;transition:transform .25s,box-shadow .25s,background .3s;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px -8px var(--accent)}
+  .btn-ghost{border:1px solid var(--line);color:var(--fg)}
+  .btn-ghost:hover{background:rgba(255,255,255,.06)}
+  .scroll-hint{
+    position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);
+    font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;gap:.7rem;
+  }
+  .scroll-hint .bar{width:1px;height:46px;background:var(--line);overflow:hidden;position:relative}
+  .scroll-hint .bar::after{
+    content:"";position:absolute;inset:0;background:var(--accent);
+    animation:scrolldot 1.8s ease-in-out infinite;transform-origin:top;
+  }
+  @keyframes scrolldot{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+  /* ---------- INTRO STATEMENT ---------- */
+  .statement{
+    padding:18vh clamp(1.2rem,6vw,6rem);max-width:1100px;
+  }
+  .statement h2{
+    font-size:clamp(1.6rem,3.6vw,3rem);font-weight:700;line-height:1.25;letter-spacing:-.02em;
+  }
+  .statement h2 .dim{color:var(--muted)}
+
+  /* ---------- SHOWCASE SECTIONS ---------- */
+  .show{
+    min-height:130svh;
+    padding:14vh clamp(1.2rem,5vw,5rem);
+    display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+    gap:clamp(2rem,5vw,5rem);align-items:center;
+  }
+  .show .meta{position:sticky;top:22vh;align-self:start}
+  .show .idx{
+    font-size:.8rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);
+    display:block;margin-bottom:1.1rem;
+  }
+  .show h3{font-size:clamp(2rem,4.5vw,3.6rem);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+  .show p.desc{margin-top:1.2rem;color:var(--muted);line-height:1.7;max-width:42ch;font-size:1.02rem}
+  .show ul.feats{margin-top:1.6rem;list-style:none}
+  .show ul.feats li{
+    padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.92rem;font-weight:600;
+    display:flex;align-items:center;gap:.7rem;
+  }
+  .show ul.feats li::before{content:"→";color:var(--accent);font-weight:800}
+
+  /* browser mockup */
+  .browser{
+    border-radius:14px;overflow:hidden;
+    box-shadow:0 40px 90px -30px rgba(0,0,0,.55),0 0 0 1px var(--line);
+    transform:translateY(40px);opacity:0;
+    background:#fff;
+  }
+  .browser.visible{transition:transform .9s cubic-bezier(.22,.8,.3,1),opacity .9s;transform:translateY(0);opacity:1}
+  .browser .bar{
+    display:flex;align-items:center;gap:.6rem;padding:.65rem .9rem;background:#e8e6e3;
+  }
+  .browser .bar .dots{display:flex;gap:.35rem}
+  .browser .bar .dots i{width:.65rem;height:.65rem;border-radius:50%;display:block}
+  .browser .bar .dots i:nth-child(1){background:#ff5f57}
+  .browser .bar .dots i:nth-child(2){background:#febc2e}
+  .browser .bar .dots i:nth-child(3){background:#28c840}
+  .browser .bar .url{
+    flex:1;background:#fff;border-radius:6px;font-size:.72rem;color:#666;
+    padding:.3rem .8rem;font-weight:600;
+  }
+  .browser .viewport{height:clamp(380px,55vh,560px);overflow:hidden;position:relative}
+  .browser .page{position:absolute;inset:0 0 auto 0;will-change:transform}
+
+  /* ----- mini-site: restaurant ----- */
+  .site-resto{background:#1d130c;color:#f3e7d3;font-family:'Manrope',sans-serif}
+  .site-resto .mini-nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.6rem}
+  .site-resto .mini-nav .brand{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:700;color:#e8b35a}
+  .mini-links{display:flex;gap:1.1rem;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+  .site-resto .mini-hero{padding:2.6rem 1.6rem 2.2rem;text-align:center;background:
+    radial-gradient(ellipse at top,rgba(232,179,90,.16),transparent 65%)}
+  .site-resto .mini-hero h4{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;line-height:1.1}
+  .site-resto .mini-hero h4 em{color:#e8b35a;font-style:italic}
+  .site-resto .mini-hero p{font-size:.8rem;opacity:.7;margin-top:.7rem}
+  .site-resto .mini-btn{
+    display:inline-block;margin-top:1.2rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+    border:1px solid #e8b35a;color:#e8b35a;padding:.6rem 1.4rem;border-radius:2px;font-weight:700;
+  }
+  .menu-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;padding:1.4rem 1.6rem}
+  .menu-cards .mc{background:#291b10;border:1px solid rgba(232,179,90,.2);border-radius:8px;padding:1rem;}
+  .menu-cards .mc .ph{height:64px;border-radius:5px;background:linear-gradient(135deg,#5a3b1e,#8a5a28);margin-bottom:.7rem}
+  .menu-cards .mc h5{font-family:'Playfair Display',serif;font-size:.85rem;color:#f3e7d3}
+  .menu-cards .mc span{font-size:.72rem;color:#e8b35a;font-weight:700}
+  .site-resto .hours{display:flex;justify-content:space-between;padding:1.1rem 1.6rem;background:#160e08;font-size:.72rem}
+  .site-resto .hours b{color:#e8b35a}
+
+  /* ----- mini-site: dentist ----- */
+  .site-dent{background:#f5fafd;color:#27343f}
+  .site-dent .mini-nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.6rem;background:#fff}
+  .site-dent .mini-nav .brand{font-weight:800;color:#1779b8;font-size:1rem}
+  .site-dent .mini-links{opacity:.6}
+  .site-dent .mini-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:1.2rem;padding:2.2rem 1.6rem;align-items:center}
+  .site-dent .mini-hero h4{font-size:1.7rem;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+  .site-dent .mini-hero h4 em{color:#1779b8;font-style:normal}
+  .site-dent .mini-hero p{font-size:.8rem;color:#5d6b77;margin-top:.7rem;line-height:1.55}
+  .site-dent .mini-btn{
+    display:inline-block;margin-top:1.1rem;font-size:.75rem;font-weight:700;background:#1779b8;color:#fff;
+    padding:.65rem 1.3rem;border-radius:99px;
+  }
+  .site-dent .mini-hero .ph{height:150px;border-radius:14px;background:linear-gradient(135deg,#bfe2f5,#7ec3e8)}
+  .dent-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;padding:0 1.6rem 1.6rem}
+  .dent-feats .df{background:#fff;border-radius:12px;padding:1rem;box-shadow:0 6px 18px -10px rgba(23,121,184,.25)}
+  .dent-feats .df i{display:block;width:30px;height:30px;border-radius:8px;background:#e1f1fa;margin-bottom:.6rem}
+  .dent-feats .df h5{font-size:.8rem;font-weight:800}
+  .dent-feats .df p{font-size:.68rem;color:#5d6b77;margin-top:.3rem;line-height:1.5}
+  .site-dent .strip{background:#1779b8;color:#fff;padding:1rem 1.6rem;font-size:.75rem;font-weight:700;display:flex;justify-content:space-between}
+
+  /* ----- mini-site: gym ----- */
+  .site-gym{background:#0c0e0c;color:#eef2ee}
+  .site-gym .mini-nav{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.6rem}
+  .site-gym .mini-nav .brand{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:.06em;color:#c8ff3e}
+  .site-gym .mini-hero{padding:2.4rem 1.6rem;background:
+    linear-gradient(180deg,transparent,rgba(200,255,62,.06)),
+    repeating-linear-gradient(-45deg,transparent 0 18px,rgba(200,255,62,.04) 18px 19px)}
+  .site-gym .mini-hero h4{font-family:'Bebas Neue',sans-serif;font-size:3rem;line-height:.95;letter-spacing:.02em}
+  .site-gym .mini-hero h4 em{color:#c8ff3e;font-style:normal}
+  .site-gym .mini-hero p{font-size:.8rem;opacity:.65;margin-top:.8rem;max-width:34ch}
+  .site-gym .mini-btn{
+    display:inline-block;margin-top:1.2rem;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.08em;
+    background:#c8ff3e;color:#0c0e0c;padding:.55rem 1.6rem;clip-path:polygon(0 0,100% 0,94% 100%,0 100%);
+  }
+  .gym-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;padding:1.4rem 1.6rem}
+  .gym-grid .gc{border:1px solid rgba(200,255,62,.25);padding:1rem;position:relative}
+  .gym-grid .gc h5{font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:.05em}
+  .gym-grid .gc p{font-size:.7rem;opacity:.6;margin-top:.35rem}
+  .gym-grid .gc span{position:absolute;top:.7rem;right:.9rem;color:#c8ff3e;font-family:'Bebas Neue',sans-serif}
+  .site-gym .ticker{background:#c8ff3e;color:#0c0e0c;font-family:'Bebas Neue',sans-serif;
+    padding:.6rem 0;font-size:1rem;letter-spacing:.1em;white-space:nowrap;overflow:hidden}
+
+  /* ---------- SERVICES ---------- */
+  .services{padding:16vh clamp(1.2rem,6vw,6rem)}
+  .services .head{max-width:760px;margin-bottom:4rem}
+  .services h2,.contact h2{font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;letter-spacing:-.025em;line-height:1.08}
+  .services p.lead{margin-top:1.1rem;color:var(--muted);line-height:1.7;font-size:1.05rem}
+  .svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+  .svc{
+    background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.8rem;
+    transition:transform .3s,border-color .3s;
+  }
+  .svc:hover{transform:translateY(-5px);border-color:var(--accent)}
+  .svc .num{font-size:.78rem;font-weight:800;color:var(--accent);letter-spacing:.2em}
+  .svc h4{margin-top:.9rem;font-size:1.15rem;font-weight:800}
+  .svc p{margin-top:.6rem;color:var(--muted);font-size:.9rem;line-height:1.65}
+
+  /* ---------- CONTACT ---------- */
+  .contact{padding:16vh clamp(1.2rem,6vw,6rem) 12vh;text-align:center}
+  .contact p.lead{margin:1.2rem auto 0;color:var(--muted);max-width:48ch;line-height:1.7}
+  .contact .big-mail{
+    display:inline-block;margin-top:2.6rem;font-size:clamp(1.4rem,4vw,3rem);font-weight:800;letter-spacing:-.02em;
+    color:var(--fg);text-decoration:none;position:relative;
+  }
+  .contact .big-mail::after{
+    content:"";position:absolute;left:0;bottom:-6px;height:3px;width:100%;background:var(--accent);
+    transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.22,.8,.3,1);
+  }
+  .contact .big-mail:hover::after{transform:scaleX(1)}
+  .contact .meta-row{margin-top:2.4rem;display:flex;gap:2.5rem;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+
+  footer{
+    border-top:1px solid var(--line);padding:2rem clamp(1.2rem,6vw,6rem);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+    color:var(--muted);font-size:.82rem;
+  }
+
+  /* reveal */
+  [data-reveal]{opacity:0;transform:translateY(28px)}
+  [data-reveal].visible{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.22,.8,.3,1)}
+
+  @media (max-width:880px){
+    .show{grid-template-columns:1fr;min-height:auto;padding-top:10vh;padding-bottom:10vh}
+    .show .meta{position:static}
+    .menu-cards,.dent-feats{grid-template-columns:repeat(2,1fr)}
+    .site-dent .mini-hero{grid-template-columns:1fr}
+    .mini-links{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    [data-reveal],.browser{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="#">ww<span>Webdesign</span></a>
+  <a class="cta" href="#contact">Contact opnemen</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="orb"></div>
+  <h1 data-reveal>Wij bouwen websites die <em>zichzelf bewijzen</em>.</h1>
+  <p class="sub" data-reveal>Geen showreel, geen praatjes. Scroll naar beneden en kijk hoe deze pagina verandert in het soort websites dat wij voor ondernemers bouwen.</p>
+  <div class="actions" data-reveal>
+    <a class="btn btn-primary" href="#contact">Contact opnemen</a>
+    <a class="btn btn-ghost" href="#showcase">Bekijk wat we maken</a>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="bar"></div></div>
+</header>
+
+<!-- STATEMENT -->
+<section class="statement" id="showcase">
+  <h2 data-reveal>Elke onderneming verdient een eigen gezicht. <span class="dim">Daarom ontwerpen we nooit twee keer hetzelfde. Let op de achtergrond — je bent er net één binnengelopen.</span></h2>
+</section>
+
+<!-- SHOWCASE 1 : RESTAURANT -->
+<section class="show" data-theme="resto">
+  <div class="meta">
+    <span class="idx">01 — Horeca</span>
+    <h3 data-reveal>Warm, sfeervol, meteen trek.</h3>
+    <p class="desc" data-reveal>Voor restaurants en cafés bouwen we pagina's waar de sfeer vanaf spat: menukaart, openingstijden en reserveren binnen één scroll te vinden.</p>
+    <ul class="feats" data-reveal>
+      <li>Menukaart altijd actueel</li>
+      <li>Openingstijden &amp; route</li>
+      <li>Reserveren via telefoon of mail</li>
+    </ul>
+  </div>
+  <div class="browser" data-browser>
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">degoudenlepel.nl</div></div>
+    <div class="viewport">
+      <div class="page site-resto" data-page>
+        <div class="mini-nav">
+          <span class="brand">De Gouden Lepel</span>
+          <div class="mini-links"><span>Menu</span><span>Over ons</span><span>Reserveren</span></div>
+        </div>
+        <div class="mini-hero">
+          <h4>Vanavond eet je <em>onvergetelijk</em></h4>
+          <p>Frans-Hollandse keuken in het hart van de stad</p>
+          <span class="mini-btn">Reserveer een tafel</span>
+        </div>
+        <div class="menu-cards">
+          <div class="mc"><div class="ph"></div><h5>Coq au vin</h5><span>€ 24</span></div>
+          <div class="mc"><div class="ph"></div><h5>Tarte tatin</h5><span>€ 9</span></div>
+          <div class="mc"><div class="ph"></div><h5>Bouillabaisse</h5><span>€ 26</span></div>
+        </div>
+        <div class="hours"><span>Di t/m za <b>17:00 – 23:00</b></span><span>Keuken sluit om <b>21:30</b></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE 2 : DENTIST -->
+<section class="show" data-theme="dent">
+  <div class="meta">
+    <span class="idx">02 — Zorg &amp; praktijk</span>
+    <h3 data-reveal>Fris, helder, vertrouwd.</h3>
+    <p class="desc" data-reveal>Praktijken en zorgverleners krijgen een rustige, professionele site die bezoekers in twee klikken naar spreekuren, tarieven en contact leidt.</p>
+    <ul class="feats" data-reveal>
+      <li>Spreekuren &amp; behandelingen overzichtelijk</li>
+      <li>Toegankelijk en snel, ook op mobiel</li>
+      <li>Vindbaar in Google voor jouw regio</li>
+    </ul>
+  </div>
+  <div class="browser" data-browser>
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">praktijkheldermond.nl</div></div>
+    <div class="viewport">
+      <div class="page site-dent" data-page>
+        <div class="mini-nav">
+          <span class="brand">Praktijk Heldermond</span>
+          <div class="mini-links"><span>Behandelingen</span><span>Team</span><span>Afspraak</span></div>
+        </div>
+        <div class="mini-hero">
+          <div>
+            <h4>Een gezonde lach begint bij <em>Heldermond</em></h4>
+            <p>Moderne tandzorg voor het hele gezin. Vandaag bellen, deze week terecht.</p>
+            <span class="mini-btn">Afspraak maken</span>
+          </div>
+          <div class="ph"></div>
+        </div>
+        <div class="dent-feats">
+          <div class="df"><i></i><h5>Controle &amp; preventie</h5><p>Halfjaarlijkse check-ups zonder wachtlijst.</p></div>
+          <div class="df"><i></i><h5>Witte vullingen</h5><p>Onzichtbaar herstel in één afspraak.</p></div>
+          <div class="df"><i></i><h5>Angstbegeleiding</h5><p>Rustig tempo, duidelijke uitleg.</p></div>
+        </div>
+        <div class="strip"><span>Spoed? Bel 020 – 123 45 67</span><span>Ma t/m vr 08:00 – 17:00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE 3 : GYM -->
+<section class="show" data-theme="gym">
+  <div class="meta">
+    <span class="idx">03 — Sport &amp; lifestyle</span>
+    <h3 data-reveal>Bold, energiek, niet te missen.</h3>
+    <p class="desc" data-reveal>Sportscholen en coaches willen opvallen. Dus: vette typografie, hoge energie en een lidmaatschapsknop die je niet kunt negeren.</p>
+    <ul class="feats" data-reveal>
+      <li>Lesrooster &amp; tarieven in één oogopslag</li>
+      <li>Ontwerp dat past bij jouw merk</li>
+      <li>Klaar voor groei en campagnes</li>
+    </ul>
+  </div>
+  <div class="browser" data-browser>
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">forzagym.nl</div></div>
+    <div class="viewport">
+      <div class="page site-gym" data-page>
+        <div class="mini-nav">
+          <span class="brand">FORZA</span>
+          <div class="mini-links"><span>Rooster</span><span>Coaches</span><span>Prijzen</span></div>
+        </div>
+        <div class="mini-hero">
+          <h4>Sterker.<br>Elke. <em>Dag.</em></h4>
+          <p>Train onbeperkt met persoonlijke begeleiding — eerste week gratis.</p>
+          <span class="mini-btn">Word lid</span>
+        </div>
+        <div class="gym-grid">
+          <div class="gc"><h5>Strength</h5><p>Vrije gewichten &amp; racks</p><span>06:00</span></div>
+          <div class="gc"><h5>HIIT</h5><p>45 min, max resultaat</p><span>18:30</span></div>
+          <div class="gc"><h5>Boxing</h5><p>Techniek &amp; conditie</p><span>19:30</span></div>
+          <div class="gc"><h5>Mobility</h5><p>Herstel &amp; flexibiliteit</p><span>20:30</span></div>
+        </div>
+        <div class="ticker">EERSTE WEEK GRATIS&nbsp;&nbsp;★&nbsp;&nbsp;EERSTE WEEK GRATIS&nbsp;&nbsp;★&nbsp;&nbsp;EERSTE WEEK GRATIS&nbsp;&nbsp;★&nbsp;&nbsp;EERSTE WEEK GRATIS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" data-theme="base">
+  <div class="head">
+    <h2 data-reveal>Wat je krijgt als wij bouwen</h2>
+    <p class="lead" data-reveal>Strakke, informatieve websites zonder gedoe: geen logins, geen zware systemen — wél een razendsnel visitekaartje dat klanten oplevert.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc" data-reveal><span class="num">01</span><h4>Ontwerp op maat</h4><p>Geen template van de plank. Elke site wordt ontworpen rond jouw merk, doelgroep en verhaal.</p></div>
+    <div class="svc" data-reveal><span class="num">02</span><h4>Razendsnel &amp; responsive</h4><p>Perfect op telefoon, tablet en desktop. Laadt in een oogwenk — ook op trage verbindingen.</p></div>
+    <div class="svc" data-reveal><span class="num">03</span><h4>Vindbaar in Google</h4><p>Technische SEO zit er standaard in, zodat klanten uit jouw regio je echt vinden.</p></div>
+    <div class="svc" data-reveal><span class="num">04</span><h4>Onderhoud &amp; updates</h4><p>Nieuwe openingstijden of een nieuwe menukaart? Eén mailtje en het staat erop.</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <h2 data-reveal>Zien wat we voor jouw zaak kunnen maken?</h2>
+  <p class="lead" data-reveal>Stuur een bericht en je hoort binnen één werkdag van ons. Vrijblijvend, en altijd eerlijk advies — ook als dat is dat je géén nieuwe website nodig hebt.</p>
+  <a class="big-mail" data-reveal href="mailto:hallo@wwwebdesign.nl">hallo@wwwebdesign.nl</a>
+  <div class="meta-row" data-reveal>
+    <span>06 – 12 34 56 78</span>
+    <span>Reactie binnen 1 werkdag</span>
+    <span>Heel Nederland</span>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 wwWebdesign</span>
+  <span>Websites die zichzelf bewijzen.</span>
+</footer>
+
+<script>
+(function(){
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+
+  /* ---------- theme morphing ---------- */
+  const THEMES = {
+    base : {bg:'#0a0a0f', fg:'#f4f2ee', muted:'#9a97a3', accent:'#8b7bff', card:'#15141d', line:'rgba(244,242,238,.12)'},
+    resto: {bg:'#170f08', fg:'#f3e7d3', muted:'#b3a18a', accent:'#e8b35a', card:'#241709', line:'rgba(243,231,211,.14)'},
+    dent : {bg:'#eaf4fa', fg:'#22313d', muted:'#5d6b77', accent:'#1779b8', card:'#ffffff', line:'rgba(34,49,61,.14)'},
+    gym  : {bg:'#0b0d0a', fg:'#eef2ee', muted:'#8d978d', accent:'#c8ff3e', card:'#141712', line:'rgba(238,242,238,.12)'}
+  };
+  function applyTheme(name){
+    const t = THEMES[name] || THEMES.base;
+    root.style.setProperty('--bg', t.bg);
+    root.style.setProperty('--fg', t.fg);
+    root.style.setProperty('--muted', t.muted);
+    root.style.setProperty('--accent', t.accent);
+    root.style.setProperty('--card', t.card);
+    root.style.setProperty('--line', t.line);
+  }
+
+  // each themed section claims the viewport when its middle band is in view
+  const themed = [...document.querySelectorAll('section[data-theme]')];
+  function onScroll(){
+    const mid = innerHeight * .5;
+    let current = 'base';
+    for (const sec of themed){
+      const r = sec.getBoundingClientRect();
+      if (r.top < mid && r.bottom > mid) { current = sec.dataset.theme; break; }
+    }
+    if (root.dataset.theme !== current){
+      root.dataset.theme = current;
+      applyTheme(current);
+    }
+  }
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- reveal on scroll ---------- */
+  const io = new IntersectionObserver(entries=>{
+    for (const e of entries){
+      if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); }
+    }
+  },{threshold:.18});
+  document.querySelectorAll('[data-reveal],[data-browser]').forEach(el=>io.observe(el));
+
+  /* ---------- parallax scroll inside mockups ---------- */
+  if (!reduced){
+    const browsers = [...document.querySelectorAll('[data-browser]')];
+    let ticking = false;
+    function parallax(){
+      ticking = false;
+      for (const b of browsers){
+        const vp = b.querySelector('.viewport');
+        const page = b.querySelector('[data-page]');
+        if (!vp || !page) continue;
+        const overflow = page.scrollHeight - vp.clientHeight;
+        if (overflow <= 0) continue;
+        const r = b.getBoundingClientRect();
+        // progress 0..1 while the mockup travels through the viewport
+        const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+        page.style.transform = `translateY(${-overflow * p}px)`;
+      }
+    }
+    addEventListener('scroll', ()=>{
+      if (!ticking){ ticking = true; requestAnimationFrame(parallax); }
+    }, {passive:true});
+    parallax();
+  }
+})();
+</script>
+</body>
+</html>

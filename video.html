@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wwWebdesign — Dit soort sites bouwen wij</title>
+<meta name="description" content="Scroll door echte website-hero's en zie het soort sites dat wwWebdesign voor ondernemers bouwt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#8b7bff;                 /* wwWebdesign-paars */
+    --ease:cubic-bezier(.22,1,.36,1);
+    --frame-h:46px;                   /* slanke wwWebdesign-balk */
+    --scrub-len:280vh;                /* scrollafstand per hero (= scrub-lengte) */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Manrope',sans-serif;background:#0a0a0f;color:#f4f2ee;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--accent);color:#fff}
+
+  /* ======== wwWebdesign-FRAME (slanke balk = "je bekijkt ons werk") ======== */
+  .frame{
+    position:fixed;inset:0 0 auto 0;z-index:120;height:var(--frame-h);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 clamp(1rem,4vw,2.4rem);
+    background:rgba(10,10,15,.55);backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);color:#fff;font-size:.8rem;
+  }
+  .frame .ww{display:flex;align-items:center;gap:.5rem;font-weight:800;letter-spacing:-.01em}
+  .frame .ww .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .frame .ww span{opacity:.55;font-weight:700}
+  .frame .right{display:flex;gap:1.4rem;align-items:center}
+  .frame .right .tag{opacity:.6}
+  .frame a.cta{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:.32rem .85rem;font-weight:700;transition:background .3s,color .3s}
+  .frame a.cta:hover{background:#fff;color:#000}
+
+  /* ======== SCROLL CONTAINER (vrije scroll t.b.v. scrubbing) ======== */
+  .scroller{height:100vh;overflow-y:scroll;scroll-behavior:smooth}
+  .scroller::-webkit-scrollbar{width:0}
+
+  /* ======== PINNED SCRUB-SECTIE ========
+     De wrapper is hoog (--scrub-len); de .hero erin blijft sticky in beeld
+     terwijl je erdoorheen scrolt. Die scrollafstand stuurt video.currentTime. */
+  .hero-wrap{position:relative;height:var(--scrub-len)}
+  .hero{position:sticky;top:0;height:100vh;width:100%;overflow:hidden}
+
+  .hero .media{position:absolute;inset:0;z-index:1;background:#0a0a0f}
+  .hero video{width:100%;height:100%;object-fit:cover;display:block}
+
+  .hero .scrim{position:absolute;inset:0;z-index:2;
+    background:linear-gradient(90deg,rgba(0,0,0,.66) 0%,rgba(0,0,0,.28) 46%,rgba(0,0,0,0) 80%),
+               linear-gradient(0deg,rgba(0,0,0,.5),transparent 28%)}
+
+  /* ---- client-site nav (verkoopt de illusie dat dit een echte site is) ---- */
+  .sitebar{
+    position:absolute;top:calc(var(--frame-h) + 8px);left:0;right:0;z-index:4;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:1.1rem clamp(1.2rem,6vw,4.5rem);color:#fff;
+  }
+  .sitebar .brand{font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
+  .sitebar nav{display:flex;gap:clamp(1rem,2.4vw,2rem);font-size:.8rem;font-weight:600;opacity:.9}
+  .sitebar nav .scta{border:1px solid currentColor;border-radius:99px;padding:.4rem 1rem;opacity:.95}
+  /* branche-specifieke merkstijl */
+  .resto .sitebar{color:#f3e7d3}
+  .resto .sitebar .brand{font-family:'Playfair Display',serif;color:#e8b35a;font-weight:700}
+  .auto  .sitebar{color:#eaf6ff}
+  .auto  .sitebar .brand{font-weight:800;letter-spacing:.04em;color:#25c4ff}
+  .reis  .sitebar{color:#eafcff}
+  .reis  .sitebar .brand{font-weight:800;letter-spacing:.05em;color:#2fd4c8}
+
+  /* ---- client hero-content ---- */
+  .hero .content{position:absolute;z-index:4;left:0;top:50%;transform:translateY(-50%);
+    max-width:680px;padding:0 clamp(1.2rem,6vw,4.5rem);color:#fff}
+  .hero h1{font-size:clamp(2.6rem,7.4vw,6rem);line-height:1.02;font-weight:800;letter-spacing:-.03em}
+  .resto h1{font-family:'Playfair Display',serif;font-weight:700}
+  .resto h1 em{font-style:italic;color:#e8b35a}
+  .auto h1 em{font-style:normal;color:#25c4ff}
+  .reis h1 em{font-style:normal;color:#2fd4c8}
+  .hero .sub{margin-top:1.4rem;font-size:clamp(1rem,1.6vw,1.25rem);opacity:.92;max-width:42ch;line-height:1.6}
+  .hero .scta-btn{display:inline-block;margin-top:2rem;font-size:.85rem;font-weight:700;letter-spacing:.04em;
+    padding:.85rem 1.7rem;border-radius:99px;text-decoration:none}
+  .resto .scta-btn{background:#e8b35a;color:#241709}
+  .auto  .scta-btn{background:#25c4ff;color:#04222e}
+  .reis  .scta-btn{background:#16b5b0;color:#03363a}
+
+  /* ---- uniek kenmerk per branche (kicker boven de kop) ---- */
+  .hero .kicker{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:1rem}
+  .resto .kicker{color:#e8b35a}
+  .auto  .kicker{color:#25c4ff}
+  .reis  .kicker{color:#2fd4c8}
+
+  /* ---- wwWebdesign-PITCH HINT (de "dit bouwen wij"-laag) ---- */
+  .ww-placard{
+    position:absolute;z-index:5;left:clamp(1.2rem,6vw,4.5rem);bottom:clamp(2rem,7vh,4.5rem);
+    display:flex;align-items:flex-start;gap:.9rem;max-width:30rem;
+    padding:.9rem 1.1rem;border-radius:14px;
+    background:rgba(139,123,255,.16);backdrop-filter:blur(10px);
+    border:1px solid rgba(139,123,255,.5);color:#fff;
+  }
+  .ww-placard .badge{flex:none;font-size:.66rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+    background:var(--accent);color:#fff;padding:.3rem .55rem;border-radius:6px;margin-top:.1rem}
+  .ww-placard .txt{font-size:.92rem;line-height:1.45}
+  .ww-placard .txt b{font-weight:800}
+  .ww-placard .txt .lead{display:block;opacity:.85;font-weight:600;margin-bottom:.15rem}
+  .ww-placard .note{margin-top:.5rem;font-size:.62rem;font-style:italic;opacity:.7}
+
+  /* scroll-gestuurde fade: JS zet opacity + transform op basis van de scrollpositie */
+  .reveal{opacity:0;will-change:opacity,transform}
+
+  /* progress-dots */
+  .dots-nav{position:fixed;right:clamp(1rem,2.5vw,1.6rem);top:50%;transform:translateY(-50%);z-index:110;
+    display:flex;flex-direction:column;gap:.85rem;mix-blend-mode:difference}
+  .dots-nav button{width:9px;height:9px;border-radius:50%;border:1.5px solid #fff;background:transparent;cursor:pointer;padding:0;transition:transform .3s var(--ease),background .3s}
+  .dots-nav button.active{background:#fff;transform:scale(1.35)}
+
+  /* scroll-hint */
+  .scroll-hint{position:absolute;bottom:1.6rem;right:clamp(1.2rem,6vw,4.5rem);z-index:5;color:#fff;
+    font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8;display:flex;align-items:center;gap:.6rem;transition:opacity .4s}
+  .scroll-hint .bar{width:34px;height:1px;background:currentColor;position:relative;overflow:hidden}
+  .scroll-hint .bar::after{content:"";position:absolute;inset:0;background:currentColor;animation:slide 1.8s ease-in-out infinite;transform-origin:left}
+  @keyframes slide{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+
+  /* ======== SLOT ======== */
+  .outro{height:100vh;background:#0a0a0f;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;padding:0 1.5rem}
+  .outro .kick{color:var(--accent);font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;margin-bottom:1.2rem}
+  .outro h2{font-size:clamp(2rem,5vw,3.6rem);font-weight:800;letter-spacing:-.025em;max-width:18ch}
+  .outro p{margin-top:1.2rem;opacity:.7;max-width:50ch;line-height:1.7;font-size:1.05rem}
+  .outro .big-mail{display:inline-block;margin-top:2.2rem;font-size:clamp(1.3rem,4vw,2.4rem);font-weight:800;
+    letter-spacing:-.02em;color:#fff;text-decoration:none;position:relative}
+  .outro .big-mail::after{content:"";position:absolute;left:0;bottom:-6px;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+  .outro .big-mail:hover::after{transform:scaleX(1)}
+
+  @media (max-width:760px){
+    :root{--scrub-len:230vh}
+    .sitebar nav{display:none}
+    .ww-placard{max-width:none;right:clamp(1.2rem,6vw,4.5rem)}
+    .scroll-hint{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- wwWebdesign-frame: blijft altijd staan, framet het werk -->
+<header class="frame">
+  <a class="ww" href="index.html" style="text-decoration:none;color:#fff"><span class="dot"></span>ww<span>Webdesign</span></a>
+  <div class="right">
+    <span class="tag">Ons werk — scroll ↓</span>
+    <a class="cta" href="#contact">Contact</a>
+  </div>
+</header>
+
+<div class="dots-nav" id="dots"></div>
+
+<main class="scroller" id="scroller">
+
+  <!-- ============ HERO 1 — RESTAURANT (Bistro Noir) ============ -->
+  <section class="hero-wrap" data-label="Horeca">
+    <div class="hero resto">
+      <div class="media">
+        <video src="restaurant_hero_scrub.mp4" muted playsinline preload="auto"></video></div>
+      <div class="scrim"></div>
+
+      <div class="sitebar reveal">
+        <span class="brand">Bistro Noir</span>
+        <nav><a>Menukaart</a><a>Wijnkaart</a><a>Over ons</a><a class="scta">Reserveren</a></nav>
+      </div>
+
+      <div class="content">
+        <p class="kicker reveal">★ Bib Gourmand · Frans-Hollandse keuken</p>
+        <h1 class="reveal">Jij runt het <em>restaurant</em>.<br>Wij bouwen jouw website.</h1>
+        <p class="sub reveal">Sfeer, menukaart en reserveren — online net zo gastvrij als aan tafel.</p>
+        <a class="scta-btn reveal" href="#">Reserveer een tafel</a>
+      </div>
+
+      <div class="ww-placard reveal">
+        <span class="badge">01 · Horeca</span>
+        <p class="txt"><span class="lead">Restaurant- &amp; cafésites</span>Sfeer, menukaart en reserveren — in één scroll.</p>
+        <p class="note">Voorbeeldontwerp — deze website is niet functioneel.</p>
+      </div>
+
+      <div class="scroll-hint"><span>Scroll</span><div class="bar"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ HERO 2 — AUTODEALER (AutoCentrum Bergman) ============ -->
+  <section class="hero-wrap" data-label="Auto">
+    <div class="hero auto">
+      <div class="media">
+        <video src="auto_hero_scrub.mp4" muted playsinline preload="auto"></video></div>
+      <div class="scrim"></div>
+
+      <div class="sitebar reveal">
+        <span class="brand">AutoCentrum Bergman</span>
+        <nav><a>Occasions</a><a>Financiering</a><a>Inruil</a><a class="scta">Proefrit</a></nav>
+      </div>
+
+      <div class="content">
+        <p class="kicker reveal">BOVAG-garage · 120+ occasions op voorraad</p>
+        <h1 class="reveal">Jij verkoopt de <em>auto</em>.<br>Wij bouwen jouw website.</h1>
+        <p class="sub reveal">Je hele aanbod met foto's, prijzen en specs — een site die proefritten oplevert.</p>
+        <a class="scta-btn reveal" href="#">Proefrit plannen</a>
+      </div>
+
+      <div class="ww-placard reveal">
+        <span class="badge">02 · Auto</span>
+        <p class="txt"><span class="lead">Autodealer-sites</span>Occasions in beeld, met foto's, prijzen en specs.</p>
+        <p class="note">Voorbeeldontwerp — deze website is niet functioneel.</p>
+      </div>
+
+      <div class="scroll-hint"><span>Scroll</span><div class="bar"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ HERO 3 — REISBUREAU (Verre Horizon) ============ -->
+  <section class="hero-wrap" data-label="Reizen">
+    <div class="hero reis">
+      <div class="media">
+        <video src="reisbureau_hero_scrub.mp4" muted playsinline preload="auto"></video></div>
+      <div class="scrim"></div>
+
+      <div class="sitebar reveal">
+        <span class="brand">Verre Horizon</span>
+        <nav><a>Bestemmingen</a><a>Aanbiedingen</a><a>Reisgids</a><a class="scta">Boek nu</a></nav>
+      </div>
+
+      <div class="content">
+        <p class="kicker reveal">ANVR-aangesloten · 4,8★ uit 1.200 reviews</p>
+        <h1 class="reveal">Jij plant de <em>reis</em>.<br>Wij bouwen jouw website.</h1>
+        <p class="sub reveal">Bestemmingen, reisverhalen en boekingsinfo — een site die wanderlust verkoopt.</p>
+        <a class="scta-btn reveal" href="#">Plan je reis</a>
+      </div>
+
+      <div class="ww-placard reveal">
+        <span class="badge">03 · Reizen</span>
+        <p class="txt"><span class="lead">Reisbureau-sites</span>Bestemmingen die spreken — sfeerbeeld dat doet dromen en boeken.</p>
+        <p class="note">Voorbeeldontwerp — deze website is niet functioneel.</p>
+      </div>
+
+      <div class="scroll-hint"><span>Scroll</span><div class="bar"></div></div>
+    </div>
+  </section>
+
+  <!-- Een 4e/5e hero bijzetten = .hero-wrap hierboven kopiëren:
+       data-label + branche-class (.resto/.auto/.reis/...) + video-src + teksten aanpassen. -->
+
+  <!-- ============ SLOT ============ -->
+  <section class="outro" id="contact" data-label="Contact">
+    <span class="kick">wwWebdesign</span>
+    <h2>Jij doet je vak. Wij bouwen jouw website.</h2>
+    <p>Strakke, razendsnelle, informatieve websites — van menukaart tot offerte. Geen logins, geen gedoe. Eén mailtje en we denken vrijblijvend mee.</p>
+    <a class="big-mail" href="mailto:hallo@wwwebdesign.nl">hallo@wwwebdesign.nl</a>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  const scroller = document.getElementById('scroller');
+  const wraps = [...document.querySelectorAll('.hero-wrap')];
+  const navItems = [...scroller.querySelectorAll('.hero-wrap, .outro')];
+  const vids = wraps.map(w => w.querySelector('video'));
+  const hints = [...document.querySelectorAll('.scroll-hint')];
+
+  // video's onder onze controle: niet afspelen, wij zetten currentTime per scroll
+  vids.forEach(v => { if(v){ v.muted = true; v.pause(); } });
+
+  /* progress-dots opbouwen + klikbaar */
+  const dotsWrap = document.getElementById('dots');
+  navItems.forEach(sec => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', sec.dataset.label || 'Sectie');
+    b.addEventListener('click', () => sec.scrollIntoView({behavior:'smooth'}));
+    dotsWrap.appendChild(b);
+  });
+  const dotEls = [...dotsWrap.children];
+
+  const target  = vids.map(() => 0);   // doeltijd uit scrollpositie
+  const smooth  = vids.map(() => 0);   // gladgestreken tijd die we tonen
+  const visible = vids.map(() => false);
+
+  // lees de scrollpositie → doelwaarden (licht; geen video-seek hier)
+  function readScroll(){
+    const vh = scroller.clientHeight;
+    wraps.forEach((wrap, i) => {
+      const v = vids[i];
+      const r = wrap.getBoundingClientRect();
+      const scrollable = wrap.offsetHeight - vh;
+      let p = scrollable > 0 ? (-r.top) / scrollable : 0;
+      p = Math.max(0, Math.min(1, p));
+      target[i]  = (v && v.duration) ? p * Math.max(0, v.duration - 0.06) : 0;
+      visible[i] = r.bottom > -50 && r.top < vh + 50;
+
+      // scroll-gestuurde tekst-fade: faden in bij binnenschuiven, uit op het eind (gestaggerd)
+      const heroEl = wrap.querySelector('.hero');
+      if(!heroEl.__fadeEls){
+        heroEl.__fadeEls = [heroEl.querySelector('.sitebar'),
+          ...heroEl.querySelector('.content').children,
+          heroEl.querySelector('.ww-placard')].filter(Boolean);
+      }
+      const enterBase = (1 - r.top / vh) * 1.5;               // fade-in terwijl de hero binnenschuift
+      const exit = Math.max(0, Math.min(1, (1 - p) / 0.15));   // fade-out op het laatste stukje scrub
+      heroEl.__fadeEls.forEach((el, k) => {
+        const enter = Math.max(0, Math.min(1, enterBase - k * 0.06));
+        const a = Math.min(enter, exit);
+        el.style.opacity = a;
+        el.style.transform = 'translateY(' + ((1 - a) * 28).toFixed(1) + 'px)';
+      });
+    });
+    const mid = vh * 0.5; let act = 0;
+    navItems.forEach((sec, i) => { const r = sec.getBoundingClientRect(); if(r.top <= mid && r.bottom >= mid) act = i; });
+    dotEls.forEach((d, j) => d.classList.toggle('active', j === act));
+    const hide = scroller.scrollTop > 60;
+    hints.forEach(h => h.style.opacity = hide ? '0' : '.8');
+  }
+
+  // één smoothing-stap: glijd de getoonde tijd richting het doel (lerp)
+  function step(){
+    for(let i = 0; i < vids.length; i++){
+      const v = vids[i];
+      if(!v || !v.duration || !visible[i]) continue;
+      smooth[i] += (target[i] - smooth[i]) * 0.15;        // smoothing-factor
+      if(Math.abs(target[i] - smooth[i]) < 0.008) smooth[i] = target[i];
+      if(Math.abs(v.currentTime - smooth[i]) > 0.004){
+        try { v.currentTime = smooth[i]; } catch(e){}
+      }
+    }
+  }
+  function loop(){ step(); requestAnimationFrame(loop); }
+
+  scroller.addEventListener('scroll', readScroll, {passive:true});
+  addEventListener('resize', readScroll);
+  vids.forEach(v => v && v.addEventListener('loadedmetadata', readScroll));
+  readScroll();
+  for(let i = 0; i < vids.length; i++) smooth[i] = target[i];   // eerste frame klopt
+  requestAnimationFrame(loop);
+
+  // haakje voor verificatie in headless preview (waar rAF niet draait)
+  window.__scrub = { readScroll, step, target, smooth, vids };
+})();
+</script>
+</body>
+</html>
